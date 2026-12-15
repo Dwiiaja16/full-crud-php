@@ -17,9 +17,6 @@ Allow from all
     RewriteRule ^(.*)$ $1.php
 </IfModule>
 
-# redirect/mengalihkan ke url lain
-redirect /CRUD-PHP/mahasiswa.php https://siswamart.my.id
-
 # Aktifkan kompresi Gzip untuk mempercepat pemuatan halaman
 <IfModule mod_deflate.c>
     AddOutputFilterByType DEFLATE text/html

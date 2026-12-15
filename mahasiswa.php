@@ -8,14 +8,14 @@ if (!isset($_SESSION["login"])) {
             alert('login dulu dong');
             document.location.href = 'login.php';
           </script>";
-    exit;      
+    exit;
 }
 
 // membatasi halaman sesuai user login
 if ($_SESSION["level"] != 1 and $_SESSION["level"] != 3) {
     echo "<script>
             alert('Perhatian Anda tidak Punya Hak akses');
-            document.location.href = 'crud-modal.php';
+            window.history.back();
           </script>";
     exit;
 }
@@ -29,50 +29,71 @@ $data_mahasiswa = select("SELECT * FROM mahasiswa ORDER BY id_mahasiswa DESC");
 
 ?>
 
-<div class="container mt-5">
-    <h1>Data Mahasiswa</h1>
-    <hr>
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0"><i class="fas fa-users"></i> Data Mahasiswa</h1>
+                </div><!-- /.col -->
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item active">Data Mahasiswa</li>
+                    </ol>
+                </div><!-- /.col -->
+            </div><!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
 
-    <a href="tambah-mahasiswa.php" class="btn btn-primary mb-1"><i class="fas fa-plus-circle"></i>
-    Tambah</a>
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Tabel Data Mahasiswa</h3>
+                        </div>
+                        <!-- /.card-header -->
 
-    <a href="download-excel-mahasiswa.php" class="btn btn-success mb-1"><i class="fas 
-    fa-file-excel"></i>Download Excel</a>
+                        <div class="card-body">
+                            <a href="tambah-mahasiswa.php" class="btn btn-primary btn-sm mb-2"><i class="fas fa-plus"></i> Tambah</a>
 
-    <a href="download-pdf-mahasiswa.php" class="btn btn-danger mb-1"><i class="fas 
-    fa-file-pdf"></i>Download PDF</a>
+                            <a href="download-excel-mahasiswa.php" class="btn btn-success btn-sm mb-2"><i class="fas fa-file-excel"></i> Download Excel</a>
 
+                            <a href="download-pdf-mahasiswa.php" class="btn btn-danger btn-sm mb-2"><i class="fas fa-file-pdf"></i> Download PDF</a>
 
-    <table class="table table-bordered table-striped mt-3" id="example">
-        <thead>
-            <tr>
-                <th>No</th>
-                <th>Nama</th>
-                <th>Prodi</th>
-                <th>Jenis Kelamin</th>
-                <th>Telepon</th>
-                <th>Aksi</th>
-            </tr>
-        </thead>
+                            <table id="serverside" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Nama</th>
+                                        <th>Prodi</th>
+                                        <th>Jenis Kelamin</th>
+                                        <th>Telepon</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
 
-        <tbody>
-            <?php $no = 1; ?>
-            <?php foreach ($data_mahasiswa as $mahasiswa) : ?>
-                <tr>
-                    <td><?= $no++; ?></td>
-                    <td><?= $mahasiswa['nama']; ?></td>
-                    <td><?= $mahasiswa['prodi']; ?></td>
-                    <td><?= $mahasiswa['jk']; ?></td>
-                    <td><?= $mahasiswa['telepon']; ?></td>
-                    <td width="15%" class="text-center">
-                        <a href="detail-mahasiswa.php?id_mahasiswa=<?= $mahasiswa['id_mahasiswa']; ?>" class="btn btn-success btn-sm">Detail</a>
-                        <a href="ubah-mahasiswa.php?id_mahasiswa=<?= $mahasiswa['id_mahasiswa']; ?>" class="btn btn-success btn-sm">Ubah</a>
-                        <a href="hapus-mahasiswa.php?id_mahasiswa=<?= $mahasiswa['id_mahasiswa']; ?>" class="btn btn-danger btn-sm" onclick="return confirm('Yakin Data Mahasiswa Akan Dihapus?');">Hapus</a>
-                    </td>
-                </tr>
-            <?php endforeach; ?>
-        </tbody>
-    </table>
+                                <tbody>
+                                    
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- /.card-body -->
+                    </div>
+                    <!-- /.card -->
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
 </div>
+<!-- /.content-wrapper -->
 
 <?php include 'layout/footer.php'; ?>

@@ -46,7 +46,7 @@ include 'config/app.php';
 
                         <?php if ($_SESSION['level'] == 1) : ?>
                             <li class="nav-item">
-                                <a class="nav-link" href="crud-modal.php">Akun</a>
+                                <a class="nav-link" href="akun.php">Akun</a>
                             </li>
                         <?php endif; ?>
 

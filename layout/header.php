@@ -36,6 +36,9 @@ include 'config/app.php';
   <link rel="stylesheet" href="assets-template/plugins/daterangepicker/daterangepicker.css">
   <!-- summernote -->
   <link rel="stylesheet" href="assets-template/plugins/summernote/summernote-bs4.min.css">
+
+  <!-- jQuery -->
+  <script src="assets-template/plugins/jquery/jquery.min.js"></script>
 </head>
 
 <body class="hold-transition sidebar-mini layout-fixed">
@@ -48,13 +51,13 @@ include 'config/app.php';
 
     <!-- Navbar -->
     <nav class="main-header navbar navbar-expand navbar-white navbar-light">
-      <!-- Left navbar links -->
+     <!-- Left navbar links -->
       <ul class="navbar-nav">
         <li class="nav-item">
           <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
         </li>
         <li class="nav-item d-none d-sm-inline-block">
-          <a href="index3.html" class="nav-link">Home</a>
+          <a href="index.php" class="nav-link">Home</a>
         </li>
         <li class="nav-item d-none d-sm-inline-block">
           <a href="#" class="nav-link">Contact</a>
@@ -221,13 +224,14 @@ include 'config/app.php';
           <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
             <li class="nav-header">Daftar Menu</li>
             <li class="nav-item">
-              <a href="index.php" class="nav-link">
+              <a href="barang.php" class="nav-link">
                 <i class="nav-icon fas fa-box"></i>
                 <p>
                   Data Barang
                 </p>
               </a>
             </li>
+
             <li class="nav-item">
               <a href="mahasiswa.php" class="nav-link">
                 <i class="nav-icon fas fa-user-graduate"></i>
@@ -236,14 +240,34 @@ include 'config/app.php';
                 </p>
               </a>
             </li>
+            
             <li class="nav-item">
-              <a href="crud-modal.php" class="nav-link">
+              <a href="pegawai.php" class="nav-link">
+                <i class="nav-icon fas fa-user"></i>
+                <p>
+                  Data Pegawai (Realtime)
+                </p>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a href="email.php" class="nav-link">
+                <i class="nav-icon fas fa-envelope"></i>
+                <p>
+                  KIrim Email (PHPMailer)
+                </p>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a href="akun.php" class="nav-link">
                 <i class="nav-icon fas fa-user"></i>
                 <p>
                   Data Akun
                 </p>
               </a>
             </li>
+
             <li class="nav-item">
               <a href="logout.php" onclick="return confirm('Yakin ingin keluar?');" class="nav-link">
                 <i class="nav-icon fas fa-sign-out-alt"></i>
